@@ -7,7 +7,7 @@
   --line:#d8d7cc;
   --surface:#fdfcf8;
   --soft:#e9efe5;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","PingFang TC","Hiragino Sans","Hiragino Kaku Gothic ProN","Apple SD Gothic Neo","Noto Sans CJK SC","Noto Sans CJK TC","Noto Sans CJK JP","Noto Sans CJK KR","Microsoft YaHei",sans-serif;
   color:var(--ink);
   background:var(--canvas);
 }
@@ -72,8 +72,49 @@ nav a.switch{padding:0 12px;background:var(--soft);border-radius:12px;font-weigh
 .page[lang="en"] h2{font-size:1.13rem}
 .brand{font-size:1rem}
 details p{max-width:64ch}
+
+/* Privacy page: nine App Store languages, still linkable with #en and #zh. */
+body.privacy .page{display:none}
+body.privacy .page[lang="en"]{display:block}
+body.privacy #en:target~.page,
+body.privacy #zh:target~.page,
+body.privacy #zh-Hans:target~.page,
+body.privacy #zh-Hant:target~.page,
+body.privacy #ja:target~.page,
+body.privacy #ko:target~.page,
+body.privacy #fr:target~.page,
+body.privacy #de:target~.page,
+body.privacy #es:target~.page,
+body.privacy #pt-BR:target~.page,
+body.privacy #pt:target~.page{display:none}
+body.privacy #en:target~.page[lang="en"]{display:block}
+body.privacy #zh:target~.page[lang="zh-Hans"],
+body.privacy #zh-Hans:target~.page[lang="zh-Hans"]{display:block}
+body.privacy #zh-Hant:target~.page[lang="zh-Hant"]{display:block}
+body.privacy #ja:target~.page[lang="ja"]{display:block}
+body.privacy #ko:target~.page[lang="ko"]{display:block}
+body.privacy #fr:target~.page[lang="fr"]{display:block}
+body.privacy #de:target~.page[lang="de"]{display:block}
+body.privacy #es:target~.page[lang="es"]{display:block}
+body.privacy #pt-BR:target~.page[lang="pt-BR"],
+body.privacy #pt:target~.page[lang="pt-BR"]{display:block}
+body.privacy header{align-items:flex-start}
+body.privacy nav.langs{flex:1 1 100%;gap:6px}
+body.privacy nav.langs a{
+  padding:0 10px;
+  background:var(--soft);
+  border-radius:12px;
+  font-weight:600;
+}
+body.privacy nav.langs a[aria-current]{
+  color:var(--ink);
+  background:transparent;
+  text-decoration:underline;
+  text-underline-offset:6px;
+}
 @media(max-width:32rem){
  header{gap:8px}
  nav{gap:4px}
  nav a.switch{padding:0 8px}
+ body.privacy nav.langs a{padding:0 8px}
 }
